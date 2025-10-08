@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImmoLocation - Location de maisons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-home"></i>
+                ImmoLocation
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#properties">Propriétés</a></li>
+                    <li><a href="#add-property">Ajouter une annonce</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Se connecter</button>
+                <button class="btn btn-primary" id="registerBtn">S'inscrire</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Trouvez la maison de vos rêves</h1>
+            <p>Des milliers de propriétés à louer dans toute la France</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher par ville, quartier...">
+                <button>Rechercher</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="container" id="properties">
+        <h2 class="section-title">Propriétés à louer</h2>
+        <div class="properties-grid" id="propertiesGrid">
+            <!-- Les propriétés seront chargées dynamiquement par JavaScript -->
+        </div>
+    </section>
+
+    <!-- Add Property Section -->
+    <section class="container" id="add-property">
+        <h2 class="section-title">Ajouter votre propriété</h2>
+        <div class="add-property">
+            <form id="propertyForm">
+                <div class="form-group">
+                    <label for="propertyTitle">Titre de l'annonce</label>
+                    <input type="text" id="propertyTitle" class="form-control" placeholder="Ex: Belle maison 4 pièces avec jardin">
+                </div>
+                <div class="form-group">
+                    <label for="propertyDescription">Description</label>
+                    <textarea id="propertyDescription" class="form-control" rows="4" placeholder="Décrivez votre propriété..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="propertyAddress">Adresse</label>
+                    <input type="text" id="propertyAddress" class="form-control" placeholder="Adresse complète">
+                </div>
+                <div class="form-group">
+                    <label for="propertyPrice">Prix par mois (€)</label>
+                    <input type="number" id="propertyPrice" class="form-control" placeholder="Ex: 1200">
+                </div>
+                <div class="form-group">
+                    <label>Photos de la propriété</label>
+                    <div class="file-upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Glissez-déposez vos photos ici ou cliquez pour sélectionner</p>
+                        <input type="file" id="propertyPhotos" multiple style="display: none;">
+                    </div>
+                    <div id="uploadedFiles" class="uploaded-files"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Publier l'annonce</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="container">
+        <h2 class="section-title">Paiement en ligne sécurisé</h2>
+        <div class="payment-section">
+            <p>Pour finaliser votre réservation, choisissez votre méthode de paiement :</p>
+            <div class="payment-methods">
+                <div class="payment-method" id="orangePayment">
+                    <i class="fas fa-mobile-alt payment-icon payment-orange"></i>
+                    <span>Orange Money</span>
+                </div>
+                <div class="payment-method" id="cardPayment">
+                    <i class="fab fa-cc-visa payment-icon"></i>
+                    <span>Carte Bancaire</span>
+                </div>
+                <div class="payment-method" id="paypalPayment">
+                    <i class="fab fa-paypal payment-icon"></i>
+                    <span>PayPal</span>
+                </div>
+            </div>
+            <div id="orangePaymentForm" class="payment-form">
+                <h3>Paiement via Orange Money</h3>
+                <div class="form-group">
+                    <label for="orangeNumber">Numéro Orange Money</label>
+                    <input type="text" id="orangeNumber" class="form-control" placeholder="Ex: +33 6 12 34 56 78">
+                </div>
+                <div class="form-group">
+                    <label for="orangeCode">Code de confirmation</label>
+                    <input type="text" id="orangeCode" class="form-control" placeholder="Code reçu par SMS">
+                </div>
+                <button class="btn btn-orange" style="width: 100%;">
+                    <i class="fas fa-lock"></i> Payer maintenant
+                </button>
+            </div>
+            <div id="cardPaymentForm" class="payment-form">
+                <h3>Paiement par carte bancaire</h3>
+                <div class="form-group">
+                    <label for="cardNumber">Numéro de carte</label>
+                    <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-group">
+                    <label for="cardExpiry">Date d'expiration</label>
+                    <input type="text" id="cardExpiry" class="form-control" placeholder="MM/AA">
+                </div>
+                <div class="form-group">
+                    <label for="cardCvc">Code de sécurité</label>
+                    <input type="text" id="cardCvc" class="form-control" placeholder="CVC">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-lock"></i> Payer maintenant
+                </button>
+            </div>
+            <div id="paypalPaymentForm" class="payment-form">
+                <h3>Paiement via PayPal</h3>
+                <p>Vous serez redirigé vers PayPal pour finaliser votre paiement.</p>
+                <button class="btn btn-paypal" style="width: 100%;">
+                    <i class="fab fa-paypal"></i> Payer avec PayPal
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ImmoLocation</h3>
+                <p>Le meilleur site pour trouver ou proposer des locations immobilières en France.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#properties">Propriétés</a></li>
+                    <li><a href="#add-property">Ajouter une annonce</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Immobilier, Paris</li>
+                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> contact@immolocation.fr</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 ImmoLocation. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Se connecter</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Votre email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Votre mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+            </form>
+            <div class="divider">
+                <span>Ou connectez-vous avec</span>
+            </div>
+            <div class="social-login">
+                <button class="btn btn-facebook" id="facebookLogin">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+                <button class="btn btn-google" id="googleLogin">
+                    <i class="fab fa-google"></i> Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Créer un compte</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nom complet</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Votre nom complet">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="Votre email">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Créez un mot de passe">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Confirmez votre mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">S'inscrire</button>
+            </form>
+            <div class="divider">
+                <span>Ou inscrivez-vous avec</span>
+            </div>
+            <div class="social-login">
+                <button class="btn btn-facebook" id="facebookRegister">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+                <button class="btn btn-google" id="googleRegister">
+                    <i class="fab fa-google"></i> Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
